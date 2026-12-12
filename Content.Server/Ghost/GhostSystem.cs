@@ -546,6 +546,17 @@ namespace Content.Server.Ghost
             return ghost;
         }
 
+        public bool CanEntityGhost(EntityUid uid, EntityUid mindId)
+        {
+            var entityCancelEv = new GhostAttemptEvent(mindId);
+            RaiseLocalEvent(uid, ref entityCancelEv);
+
+            if (entityCancelEv.Cancelled)
+                    return false;
+
+            return true;
+        }
+
         public bool OnGhostAttempt(EntityUid mindId, bool canReturnGlobal, bool viaCommand = false, bool forced = false, MindComponent? mind = null)
         {
             if (!Resolve(mindId, ref mind))
@@ -559,6 +570,11 @@ namespace Content.Server.Ghost
                     _adminLog.Add(LogType.Mind, $"{ToPrettyString(playerEntity.Value):player} was forced to ghost via command");
                 else
                     _adminLog.Add(LogType.Mind, $"{ToPrettyString(playerEntity.Value):player} is attempting to ghost via command");
+            }
+
+            if (playerEntity != null && !forced && !CanEntityGhost(playerEntity.Value, mindId))
+            {
+                return false;
             }
 
             if (playerEntity != null && !forced)

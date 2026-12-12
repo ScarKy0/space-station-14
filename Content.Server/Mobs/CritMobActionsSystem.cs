@@ -1,7 +1,9 @@
 using Content.Server.Administration;
 using Content.Server.Chat.Systems;
+using Content.Server.Ghost;
 using Content.Server.Popups;
 using Content.Shared.Chat;
+using Content.Shared.Mind;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
@@ -19,7 +21,9 @@ public sealed partial class CritMobActionsSystem : EntitySystem
 {
     [Dependency] private ChatSystem _chat = default!;
     [Dependency] private DeathgaspSystem _deathgasp = default!;
+    [Dependency] private GhostSystem _ghost = default!;
     [Dependency] private IServerConsoleHost _host = default!;
+    [Dependency] private SharedMindSystem _mind = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private PopupSystem _popupSystem = default!;
     [Dependency] private QuickDialogSystem _quickDialog = default!;
@@ -39,6 +43,9 @@ public sealed partial class CritMobActionsSystem : EntitySystem
     private void OnSuccumb(EntityUid uid, MobStateActionsComponent component, CritSuccumbEvent args)
     {
         if (!TryComp<ActorComponent>(uid, out var actor) || !_mobState.IsCritical(uid))
+            return;
+
+        if (_mind.TryGetMind(uid, out var mindId, out _) && !_ghost.CanEntityGhost(uid, mindId))
             return;
 
         _host.ExecuteCommand(actor.PlayerSession, "ghost");
@@ -62,6 +69,9 @@ public sealed partial class CritMobActionsSystem : EntitySystem
     private void OnLastWords(EntityUid uid, MobStateActionsComponent component, CritLastWordsEvent args)
     {
         if (!TryComp<ActorComponent>(uid, out var actor))
+            return;
+
+        if (_mind.TryGetMind(uid, out var mindId, out _) && !_ghost.CanEntityGhost(uid, mindId))
             return;
 
         _quickDialog.OpenDialog(actor.PlayerSession, Loc.GetString("action-name-crit-last-words"), "",
