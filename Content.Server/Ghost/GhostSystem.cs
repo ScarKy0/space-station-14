@@ -577,15 +577,6 @@ namespace Content.Server.Ghost
                 return false;
             }
 
-            if (playerEntity != null && !forced)
-            {
-                var entityCancelEv = new GhostAttemptEvent(mindId);
-                RaiseLocalEvent(playerEntity.Value, ref entityCancelEv);
-
-                if (entityCancelEv.Cancelled)
-                    return false;
-            }
-
             var handleEv = new GhostAttemptHandleEvent(mind, canReturnGlobal);
             RaiseLocalEvent(handleEv);
 
