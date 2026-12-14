@@ -1,8 +1,10 @@
 using Content.Shared.Popups;
+using Content.Shared.Random.Helpers;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Random;
 using Robust.Shared.Serialization;
+using Robust.Shared.Timing;
 
 namespace Content.Shared.EntityEffects.Effects.Transform;
 
@@ -12,17 +14,14 @@ namespace Content.Shared.EntityEffects.Effects.Transform;
 /// <inheritdoc cref="EntityEffectSystem{T,TEffect}"/>
 public sealed partial class PopupMessageEntityEffectSystem : EntityEffectSystem<TransformComponent, PopupMessage>
 {
-    [Dependency] private INetManager _net = default!;
-    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
 
     protected override void Effect(Entity<TransformComponent> entity, ref EntityEffectEvent<PopupMessage> args)
     {
-        // TODO: When we get proper random prediction remove this check.
-        if (_net.IsClient)
-            return;
+        var random = SharedRandomExtensions.PredictedRandom(_timing, GetNetEntity(entity), GetNetEntity(args.User));
 
-        var msg = Loc.GetString(_random.Pick(args.Effect.Messages), ("entity", entity));
+        var msg = Loc.GetString(random.Pick(args.Effect.Messages), ("entity", entity));
 
         switch (args.Effect.Method, args.Effect.Type)
         {

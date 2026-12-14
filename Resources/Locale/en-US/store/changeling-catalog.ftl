@@ -98,3 +98,7 @@ changeling-catalog-adaptive-camouflage-tier-2-desc = Drastically lowers the amou
 
 changeling-catalog-adaptive-camouflage-tier-3-name = Adaptive Camouflage++
 changeling-catalog-adaptive-camouflage-tier-3-desc = Allows slightly more movement before breaking invisibility.
+
+# Pheromone Receptors
+changeling-catalog-pheromone-receptors-name = Pheromone Receptors
+changeling-catalog-pheromone-receptors-desc = Divert a portion of your attention into passively sensing the presence of other Changelings. You will receive an alert showing you the approximate distance to the nearest one.

@@ -195,6 +195,21 @@
       back: ChangelingFleshClothingBack
 
 - type: entity # dummy prototype for the store listing
+  id: ChangelingPheromoneReceptorsStoreDummy
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: ChangelingPheromoneReceptors
+    alert: ChangelingPheromoneReceptors
+    severityPopups:
+      0: changeling-pheromone-receptors-close
+      1: changeling-pheromone-receptors-far
+      2: changeling-pheromone-receptors-fail
+    whitelist:
+      components:
+      - ChangelingTransform
+      - ChangelingSlug
+
+- type: entity # dummy prototype for the store listing
   id: ChangelingNightVisionDummy
   categories: [ HideSpawnMenu ]
   components:

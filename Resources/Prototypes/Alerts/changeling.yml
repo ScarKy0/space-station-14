@@ -13,6 +13,21 @@
   maxSeverity: 1
 
 - type: alert
+  id: ChangelingPheromoneReceptors
+  clickEvent: !type:ShowDistanceAlertPopupEvent
+  icons:
+  - sprite: /Textures/Interface/Alerts/changeling.rsi
+    state: pheromone-receptors-close
+  - sprite: /Textures/Interface/Alerts/changeling.rsi
+    state: pheromone-receptors-far
+  - sprite: /Textures/Interface/Alerts/changeling.rsi
+    state: pheromone-receptors-fail
+  name: changeling-pheromone-receptors-alert-name
+  description: changeling-pheromone-receptors-alert-desc
+  minSeverity: 0
+  maxSeverity: 2
+
+- type: alert
   id: ChemicalsChangeling
   category: Chemicals
   icons:

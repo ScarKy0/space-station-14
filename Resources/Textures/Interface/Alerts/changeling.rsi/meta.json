@@ -12,6 +12,15 @@
         },
         {
             "name": "flesh-clothing-on"
+        },
+        {
+            "name": "pheromone-receptors-close"
+        },
+        {
+            "name": "pheromone-receptors-far"
+        },
+        {
+            "name": "pheromone-receptors-fail"
         }
     ]
 }

@@ -46,6 +46,13 @@ changeling-flesh-clothing-examine-wearer = [color=crimson]This item is a camoufl
 changeling-flesh-clothing-alert-name = Flesh Clothing Ability
 changeling-flesh-clothing-alert-desc = Whether clothing transformation is enabled. Click to toggle.
 
+# Pheromone Receptors
+changeling-pheromone-receptors-alert-name = Pheromone Receptors
+changeling-pheromone-receptors-alert-desc = Approximate distance to another Changeling.
+changeling-pheromone-receptors-close = We sense someone very close!
+changeling-pheromone-receptors-far = We sense someone far away.
+changeling-pheromone-receptors-fail = We cannot sense anyone...
+
 # biodegrade
 changeling-biodegrade-used-popup = {CAPITALIZE(THE($user))} vomits acid over {POSS-ADJ($user)} {$restraint}!
 changeling-biodegrade-used-popup-self = We vomit acid over our {$restraint}!

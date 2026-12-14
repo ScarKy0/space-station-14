@@ -131,3 +131,18 @@
   - !type:ListingLimitedStockCondition
     stock: 1
   productComponents: ChangelingHealthSenseDummy
+
+# Pheromone Receptors
+- type: listing
+  id: ChangelingPheromoneReceptors
+  name: changeling-catalog-pheromone-receptors-name
+  description: changeling-catalog-pheromone-receptors-desc
+  icon: { sprite: /Textures/Interface/Actions/changeling2.rsi, state: flesh_clothing }
+  cost:
+    ChangelingDNA: 10
+  categories:
+  - ChangelingStoreUtility
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+  productComponents: ChangelingPheromoneReceptorsStoreDummy
